@@ -3,11 +3,11 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersController } from './users/users.controller';
 import { UsersModule } from './users/users.module';
-import { UsetsService } from './usets/usets.service';
+import { UsersService } from './users/users.service';
 
 @Module({
   imports: [UsersModule],
   controllers: [AppController, UsersController],
-  providers: [AppService, UsetsService],
+  providers: [AppService, UsersService],
 })
 export class AppModule {}
