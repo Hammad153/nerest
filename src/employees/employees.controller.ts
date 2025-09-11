@@ -10,7 +10,7 @@ import {
   Ip,
 } from '@nestjs/common';
 import { EmployeesService } from './employees.service';
-import { Role } from 'generated/prisma';
+import { Role } from '@prisma/client';
 import { Throttle, SkipThrottle } from '@nestjs/throttler';
 import { MyLoggerService } from 'src/my-logger/my-logger.service';
 import {
