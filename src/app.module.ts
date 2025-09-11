@@ -9,12 +9,16 @@ import { EmployeesModule } from './employees/employees.module';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { MyLoggerModule } from './my-logger/my-logger.module';
+import { AuthModule } from './auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
     UsersModule,
     DatabaseModule,
     EmployeesModule,
+    MyLoggerModule,
+    AuthModule,
     ThrottlerModule.forRoot([
       {
         name: 'short',
@@ -27,7 +31,9 @@ import { MyLoggerModule } from './my-logger/my-logger.module';
         limit: 100,
       },
     ]),
-    MyLoggerModule,
+    ConfigModule.forRoot({
+      isGlobal: true, // Makes the configuration globally available
+    }),
   ],
   controllers: [AppController, UsersController],
   providers: [
