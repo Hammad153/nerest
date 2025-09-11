@@ -17,7 +17,7 @@ import { DatabaseService } from 'src/database/database.service';
       useFactory: (configSvc: ConfigService) => ({
         global: true,
         secret: configSvc.get<string>('JWT_SECRET'),
-        signOptions: { expiresIn: '60s' },
+        signOptions: { expiresIn: '3600s' },
       }),
     }),
   ],

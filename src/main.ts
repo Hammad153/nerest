@@ -17,6 +17,16 @@ async function bootstrap() {
     .setDescription('Nerest api description')
     .setVersion('1.0')
     .addTag('nerests')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        name: 'Authorization',
+        in: 'header',
+      },
+      'access-token',
+    )
     .build();
 
   const documentFactory = () =>

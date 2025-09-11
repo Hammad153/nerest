@@ -21,6 +21,7 @@ import {
 } from '@nestjs/swagger';
 import { CreateEmployeeDto } from './dto/create-employee.dto';
 import { UpdateEmployeeDto } from './dto/update-employee.dto';
+import { Roles } from 'decorators/roles.decorator';
 
 @SkipThrottle()
 @Controller('employees')
@@ -43,11 +44,12 @@ export class EmployeesController {
     return this.employeesService.create(createEmployeeDto);
   }
 
+  @Roles(Role?.ADMIN)
   @Get()
   @ApiQuery({
     name: 'role',
     required: false,
-    enum: ['ADMIN', 'INTERN', 'ENGINEER'],
+    enum: Role,
   })
   @ApiBadRequestResponse({ description: 'cannot get employees' })
   findAll(@Ip() ip: string, @Query('role') role?: Role) {
